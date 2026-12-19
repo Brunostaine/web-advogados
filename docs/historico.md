@@ -36,3 +36,11 @@
 - De propósito inerte: botão "Continuar" do cartão da triagem (o fluxo real é da Etapa 6); "Saiba mais" das áreas aponta para `#triagem`.
 - Não verificado: comparação lado a lado com o Figma, contraste com ferramenta, navegação só por teclado, menu mobile aberto. Nenhum teste escrito (só quando o Bruno pedir). WhatsApp e endereço são placeholders.
 - Branch: `etapa-05-codigo-a`. Próximo passo: Etapa 6, animações e triagem completa.
+
+## 2026-12-18: Etapa 6A, triagem funcionando (aguardando validação)
+- Entregue: provider e diálogo da triagem, 4 passos + resultado, validação com react-hook-form + Zod, lista "o que levar" por área, resumo e link do WhatsApp (wa.me). Opção "ver o resultado sem enviar nada": nome, contato e consentimento não são guardados e o botão de WhatsApp some.
+- Resend, honeypot, rate limit, tela de sucesso e de falha ficaram para a 6C (decisão do Bruno: deixar para outro dia). Animações ficaram para a 6B.
+- Conferido: lint, tsc e build passam. Fluxo completo percorrido no Edge por script (erros de cada passo, aviso de prazo, resultado, link do WhatsApp) em 1280 e 390 px, com capturas conferidas. Bug achado e corrigido: ids dos campos duplicavam o id da seção "Contato"; agora têm prefixo `triagem-`.
+- Não verificado: navegação só por teclado e leitor de tela (foco dentro do diálogo e ao trocar de passo), contraste medido, comparação lado a lado com o Figma. Nenhum teste escrito.
+- Atenção: as listas "o que levar" das áreas Trabalhista, Empresarial, Consumidor e Previdenciário foram escritas por mim (só Família veio dos textos aprovados) e precisam de revisão do Jurídico. WhatsApp segue com número placeholder.
+- Branch: `etapa-06-codigo-b`.
