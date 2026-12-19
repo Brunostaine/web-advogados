@@ -256,3 +256,51 @@ export const RODAPE = {
   demonstracao:
     "Projeto de demonstração, escritório fictício.",
 };
+
+// Textos do fluxo completo da triagem (passos 2 a 4 e resultado). Fonte: docs/textos-do-site.md.
+export const TRIAGEM_FLUXO = {
+  total: 4,
+  erroOpcao: "Escolha uma opção para continuar.",
+  voltar: "Voltar",
+  continuar: "Continuar",
+  urgencia: {
+    pergunta: "Existe algum prazo ou audiência marcada?",
+    aviso:
+      "Se há prazo correndo, o ideal é falar com um advogado o quanto antes. Você também pode falar direto com a nossa equipe pelo WhatsApp.",
+    avisoLink: "Falar pelo WhatsApp",
+  },
+  situacao: {
+    pergunta: "Conte, em uma frase, o que aconteceu.",
+    rotulo: "Sua situação",
+    exemplo: "ex.: fui desligado e não recebi as verbas da rescisão",
+    ajuda: "Não inclua CPF, número de processo, dados de saúde nem dados de outras pessoas.",
+  },
+  contato: {
+    pergunta: "Como prefere ser contatado?",
+    nome: "Nome",
+    nomeExemplo: "ex.: Ana Souza",
+    contato: "WhatsApp ou e-mail",
+    contatoExemplo: "ex.: (11) 91234-5678 ou ana@email.com",
+    contatoAjuda: "Usamos só para responder a esta triagem.",
+    horario: "Melhor horário",
+    consentimento:
+      "Autorizo o escritório a usar meu nome, meu contato e o resumo que informei apenas para responder a este contato. Posso retirar a autorização a qualquer momento escrevendo para",
+    politica: "Saiba mais na Política de Privacidade.",
+    botao: "Ver o resultado",
+    semEnviar: "Ver o resultado sem enviar nada",
+  },
+  resultado: {
+    eyebrow: "Resultado da triagem",
+    tituloPrefixo: "Área mais próxima:",
+    texto:
+      "Com base nas suas respostas, esta é a área mais próxima do seu caso. A confirmação é feita por um advogado, em consulta.",
+    levarTitulo: "O que levar à consulta",
+    resumoTitulo: "Resumo do seu caso",
+    whatsapp: "Enviar pelo WhatsApp",
+    refazer: "Refazer a triagem",
+    avisoWhatsapp:
+      "Ao enviar pelo WhatsApp, abrimos a sua conversa com o resumo pronto. Nada fica salvo neste site.",
+    avisoSemEnvio:
+      "Você escolheu não enviar nada. Nome e contato não foram guardados. Se quiser enviar o resumo, refaça a triagem e concorde no último passo.",
+  },
+} as const;
