@@ -1,0 +1,33 @@
+import { Container } from "@/components/shared/container";
+import { INDICADORES, NOTA_INDICADORES } from "@/config/conteudo";
+import { cn } from "@/lib/utils";
+
+export function FaixaAutoridade() {
+  return (
+    <section
+      aria-label="Indicadores do escritório (dados de exemplo)"
+      data-tone="dark"
+      className="bg-navy-800 text-cream"
+    >
+      <Container className="flex flex-col gap-7 pt-11 pb-9">
+        <dl className="grid gap-6 md:grid-cols-3 md:gap-0">
+          {INDICADORES.map((indicador, index) => (
+            <div
+              key={indicador.rotulo}
+              className={cn(
+                "flex flex-col-reverse gap-1",
+                index > 0 && "md:border-l md:border-rule-dark md:pl-8",
+              )}
+            >
+              <dt className="text-[15px] text-mist">{indicador.rotulo}</dt>
+              <dd className="font-serif text-[56px] leading-[1.05] text-gold-300">
+                {indicador.valor}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="text-xs leading-normal text-mist">{NOTA_INDICADORES}</p>
+      </Container>
+    </section>
+  );
+}
