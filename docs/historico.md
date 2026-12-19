@@ -14,3 +14,10 @@
 - Não verificado: o quadro de notas não foi conferido visualmente (limite de chamadas do Figma no plano grátis); tablet da página inicial e tela de "sucesso" não foram vistos em captura; contraste não foi medido com ferramenta.
 - Aprovado pelo Bruno em 2026-12-18 (página inicial nos 3 tamanhos, triagem, animação premium). O protótipo vira referência visual; mudança grande volta ao protótipo.
 - Próximo passo: Etapa 3, Governança + Jurídico + textos do site.
+
+## 2026-12-18: Etapa 3, Governança + Jurídico + textos do site
+- Entregues: `governanca-lgpd.md`, `juridico-oab.md`, `textos-do-site.md`, `politica-de-privacidade-minuta.md`.
+- Decisões: base legal da triagem é o consentimento; retenção sugerida de 6 meses para mensagens sem contratação; Termos de uso completos só se o modelo for vendido a um escritório real. Ajustes de texto aprovados pelo Bruno (só redação, layout igual). As duas últimas decisões seguiram a recomendação, aceitas pelo "seguir" do Bruno.
+- Pendente: atualizar as frases no Figma (limite de chamadas do plano grátis); até lá `textos-do-site.md` é a fonte dos textos.
+- A confirmar antes do deploy: se há norma da OAB mais nova que o Provimento 205/2021; arts. 11, 33, 37, 41, 46 e 48 da LGPD; Código de Ética da OAB; retenção de logs do Resend.
+- Branch: `etapa-03-governanca-juridico`. Próximo passo: Etapa 4, arquitetura.
