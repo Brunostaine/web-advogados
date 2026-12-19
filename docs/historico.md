@@ -28,3 +28,11 @@
 - Custo: nada cobra. Atenção: Vercel Hobby é para uso não comercial (zona cinza na demo); Resend sem domínio só envia para o e-mail da própria conta.
 - Branch: `etapa-04-arquitetura`. Pendente: aprovação do Bruno. Sem ela não começa a Etapa 5.
 - Aprovada pelo Bruno em 2026-12-18 (o "começar a etapa 5" foi tomado como aprovação das 5 decisões recomendadas: sem GSAP/Lenis/cursor/botão magnético; e-mail da demo só para o Bruno; Vercel Hobby na demo; noindex na demo).
+
+## 2026-12-18: Etapa 5, Código A (aguardando validação)
+- Entregue: tema (cores da marca em `@theme`), fontes Cormorant Garamond e DM Sans, layout `pt-BR`, `config/site.ts` e `config/conteudo.ts`, componentes shared, header com menu mobile, footer, as 8 seções estáticas e a página `/politica-de-privacidade`. shadcn instalado (estilo base-nova, Accordion).
+- Modo demonstração (`NEXT_PUBLIC_DEMO`): `noindex` e aviso de escritório fictício.
+- Conferido: `npm run lint` e `npm run build` passam (rotas `/`, `/politica-de-privacidade`, estáticas). Capturas em 390, 768 e 1440 conferidas a olho; o layout segue o protótipo.
+- De propósito inerte: botão "Continuar" do cartão da triagem (o fluxo real é da Etapa 6); "Saiba mais" das áreas aponta para `#triagem`.
+- Não verificado: comparação lado a lado com o Figma, contraste com ferramenta, navegação só por teclado, menu mobile aberto. Nenhum teste escrito (só quando o Bruno pedir). WhatsApp e endereço são placeholders.
+- Branch: `etapa-05-codigo-a`. Próximo passo: Etapa 6, animações e triagem completa.
