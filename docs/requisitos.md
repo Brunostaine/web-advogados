@@ -14,7 +14,7 @@ Landing page 3 de 3. Escritório **fictício** (projeto de demonstração). Tipo
 - Mobile first, acessível (contraste AA, teclado, `prefers-reduced-motion`).
 
 ## Diferencial: Triagem inteligente do caso
-- Quiz de 4 a 5 passos: área do direito, urgência, situação em uma frase, melhor horário.
+- Quiz de 4 passos + resultado: área do direito, urgência (com aviso se houver prazo), situação em uma frase, contato e melhor horário com consentimento.
 - Resultado: área indicada, checklist "o que levar na consulta" e resumo pronto do caso.
 - Saída: WhatsApp (`wa.me`) e, opcional, e-mail via Resend (Server Action).
 - Proteções: consentimento LGPD, honeypot, validação no servidor, sem salvar nem logar dado pessoal.

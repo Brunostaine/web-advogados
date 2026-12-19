@@ -3,7 +3,7 @@
 Uma etapa por vez, uma branch por etapa. O Bruno manda começar cada uma.
 
 - [x] 1. Fundação e requisitos (docs/)
-- [ ] 2. Protótipo (UX/UI): layout e fluxo da triagem. Parada: protótipo aprovado
+- [x] 2. Protótipo (UX/UI): layout e fluxo da triagem. Aprovado pelo Bruno em 2026-12-18
 - [ ] 3. Governança + Jurídico (LGPD, política de privacidade, conferência OAB) e textos do site
 - [ ] 4. Arquitetura: bibliotecas e custo (plano grátis). Parada: proposta aprovada
 - [ ] 5. Código A: tema, layout, fontes, seções estáticas
