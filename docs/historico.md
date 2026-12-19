@@ -21,3 +21,10 @@
 - Pendente: atualizar as frases no Figma (limite de chamadas do plano grátis); até lá `textos-do-site.md` é a fonte dos textos.
 - A confirmar antes do deploy: se há norma da OAB mais nova que o Provimento 205/2021; arts. 11, 33, 37, 41, 46 e 48 da LGPD; Código de Ética da OAB; retenção de logs do Resend.
 - Branch: `etapa-03-governanca-juridico`. Próximo passo: Etapa 4, arquitetura.
+
+## 2026-12-18: Etapa 4, arquitetura (aguardando aprovação)
+- Entregue: `docs/arquitetura.md` (solução, estrutura de pastas, decisões, custo e riscos).
+- Principais decisões propostas: sem banco; Motion como única biblioteca de animação; triagem em provider + diálogo; envio por Server Action + Resend; modo demonstração com noindex.
+- Custo: nada cobra. Atenção: Vercel Hobby é para uso não comercial (zona cinza na demo); Resend sem domínio só envia para o e-mail da própria conta.
+- Branch: `etapa-04-arquitetura`. Pendente: aprovação do Bruno. Sem ela não começa a Etapa 5.
+- Aprovada pelo Bruno em 2026-12-18 (o "começar a etapa 5" foi tomado como aprovação das 5 decisões recomendadas: sem GSAP/Lenis/cursor/botão magnético; e-mail da demo só para o Bruno; Vercel Hobby na demo; noindex na demo).
