@@ -1,26 +1,117 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Cores da marca: as mesmas variáveis "Marca" do protótipo no Figma. */
+@theme {
+  --color-navy-900: #0a1428;
+  --color-navy-800: #0f1d3a;
+  --color-navy-700: #172a52;
+  --color-navy-600: #223a6b;
+  --color-gold-500: #c9a24b;
+  --color-gold-300: #e3c77e;
+  --color-gold-800: #7a5c1b;
+  --color-gold-50: #fbf3dc;
+  --color-ivory: #f7f3ea;
+  --color-ivory-2: #efe8d8;
+  --color-cream: #f1ecdf;
+  --color-mist: #aeb8cc;
+  --color-graphite: #4b5565;
+  --color-rule-dark: #2c4070;
+  --color-rule-light: #d9d0bc;
+  --color-danger: #b3261e;
 }
 
+/* Tokens semânticos usados pelos componentes do shadcn. */
 @theme inline {
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-cormorant);
+  --font-heading: var(--font-cormorant);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: var(--color-navy-900);
+  --foreground: var(--color-cream);
+  --card: var(--color-navy-800);
+  --card-foreground: var(--color-cream);
+  --popover: var(--color-navy-800);
+  --popover-foreground: var(--color-cream);
+  --primary: var(--color-gold-500);
+  --primary-foreground: var(--color-navy-900);
+  --secondary: var(--color-navy-700);
+  --secondary-foreground: var(--color-cream);
+  --muted: var(--color-navy-800);
+  --muted-foreground: var(--color-mist);
+  --accent: var(--color-navy-700);
+  --accent-foreground: var(--color-cream);
+  --destructive: var(--color-danger);
+  --border: var(--color-rule-dark);
+  --input: var(--color-rule-dark);
+  --ring: var(--color-gold-300);
+  --radius: 0.25rem;
+  --focus: var(--color-gold-300);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-rule-dark);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  /* Foco visível por teclado. Em seção clara, o anel fica azul-marinho para manter o contraste. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  [data-tone="light"] {
+    --focus: var(--color-navy-900);
+  }
+
+  /* Sem movimento para quem pede menos animação. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
