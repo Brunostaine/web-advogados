@@ -8,10 +8,11 @@ import { Faq } from "./_components/secoes/faq";
 import { Hero } from "./_components/secoes/hero";
 import { Metodo } from "./_components/secoes/metodo";
 import { Triagem } from "./_components/secoes/triagem";
+import { TriagemProvider } from "./_components/triagem/triagem-provider";
 
 export default function HomePage() {
   return (
-    <>
+    <TriagemProvider>
       <Header />
       <main>
         <Hero />
@@ -24,6 +25,6 @@ export default function HomePage() {
         <Contato />
       </main>
       <Footer />
-    </>
+    </TriagemProvider>
   );
 }

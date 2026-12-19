@@ -1,10 +1,26 @@
-import { buttonVariants } from "@/components/ui/button";
-import { TRIAGEM_TEXTO } from "@/config/conteudo";
+"use client";
 
-// Etapa 5: cartão do passo 1 da triagem, só a parte visual (HTML nativo, sem JavaScript).
-// Os botões ainda não fazem nada: o fluxo completo (passos, validação, resultado e
-// envio) entra na Etapa 6, com o provider e o diálogo descritos em docs/arquitetura.md.
+import { useState } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { TRIAGEM_FLUXO, TRIAGEM_TEXTO } from "@/config/conteudo";
+import { AREAS_TRIAGEM, type AreaId } from "@/lib/triagem/dados";
+import { cn } from "@/lib/utils";
+import { PassoOpcoes } from "./passo-opcoes";
+import { useTriagem } from "./triagem-provider";
+
+// Porta de entrada da triagem na seção: escolhe a área e abre o diálogo no passo 2.
 export function TriagemCartao() {
+  const { respostas, atualizar, abrir } = useTriagem();
+  const [temErro, setTemErro] = useState(false);
+
+  function handleContinuar() {
+    if (!respostas.area) {
+      setTemErro(true);
+      return;
+    }
+    abrir(1);
+  }
+
   return (
     <div
       data-tone="light"
@@ -15,7 +31,7 @@ export function TriagemCartao() {
         role="progressbar"
         aria-label="Progresso da triagem"
         aria-valuemin={0}
-        aria-valuemax={4}
+        aria-valuemax={TRIAGEM_FLUXO.total}
         aria-valuenow={1}
         className="h-1.5 rounded-full bg-rule-light"
       >
@@ -26,29 +42,28 @@ export function TriagemCartao() {
         <legend className="mb-5 font-serif text-[32px] leading-[1.1] font-medium md:mb-[22px] md:text-[38px]">
           {TRIAGEM_TEXTO.pergunta}
         </legend>
-
-        <div className="flex flex-col gap-2.5">
-          {TRIAGEM_TEXTO.opcoes.map((opcao) => (
-            <label
-              key={opcao}
-              className="flex min-h-14 cursor-pointer items-center gap-3.5 rounded-sm border border-rule-light bg-white px-[18px] py-4 text-[17px] font-medium has-checked:border-gold-800 has-checked:bg-gold-50 has-checked:ring-1 has-checked:ring-gold-800"
-            >
-              <input type="radio" name="area" value={opcao} className="peer sr-only" />
-              <span
-                aria-hidden="true"
-                className="flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 border-gold-800 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-navy-900 peer-checked:[&>span]:scale-100"
-              >
-                <span className="size-2.5 scale-0 rounded-full bg-gold-800 transition-transform" />
-              </span>
-              {opcao}
-            </label>
-          ))}
-        </div>
+        <PassoOpcoes
+          name="area-cartao"
+          opcoes={AREAS_TRIAGEM.map((area) => ({ id: area.id, rotulo: area.rotulo }))}
+          valor={respostas.area}
+          onChange={(id) => {
+            atualizar({ area: id as AreaId });
+            setTemErro(false);
+          }}
+          hasError={temErro}
+          describedBy={temErro ? "erro-area-cartao" : undefined}
+        />
+        {temErro && (
+          <p id="erro-area-cartao" role="alert" className="text-sm font-medium text-danger">
+            {TRIAGEM_FLUXO.erroOpcao}
+          </p>
+        )}
       </fieldset>
 
       <button
         type="button"
-        className={buttonVariants({ variant: "navy", size: "cta", className: "w-full" })}
+        onClick={handleContinuar}
+        className={cn(buttonVariants({ variant: "navy", size: "cta" }), "w-full")}
       >
         {TRIAGEM_TEXTO.botao}
       </button>
