@@ -1,4 +1,5 @@
 import { CheckIcon } from "lucide-react";
+import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { TRIAGEM_TEXTO } from "@/config/conteudo";
@@ -12,7 +13,7 @@ export function Triagem() {
       labelledBy="triagem-titulo"
       containerClassName="grid gap-12 lg:grid-cols-[1fr_560px] lg:items-center lg:gap-20"
     >
-      <div className="flex flex-col gap-7">
+      <Reveal className="flex flex-col gap-7">
         <SectionHeader
           id="triagem-titulo"
           eyebrow={TRIAGEM_TEXTO.eyebrow}
@@ -33,9 +34,11 @@ export function Triagem() {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
 
-      <TriagemCartao />
+      <Reveal delay={0.15}>
+        <TriagemCartao />
+      </Reveal>
     </Section>
   );
 }

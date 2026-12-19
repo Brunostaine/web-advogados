@@ -1,3 +1,4 @@
+import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { EQUIPE, EQUIPE_TEXTO } from "@/config/conteudo";
@@ -13,9 +14,10 @@ export function Equipe() {
         isDark
       />
 
-      <ul className="grid gap-6 md:grid-cols-3">
+      <RevealGroup as="ul" className="grid gap-6 md:grid-cols-3">
         {EQUIPE.map((socio) => (
-          <li
+          <RevealItem
+            as="li"
             key={socio.nome}
             className="flex items-center gap-4 overflow-hidden rounded-sm border border-rule-dark bg-navy-900 md:flex-col md:items-stretch md:gap-0"
           >
@@ -35,9 +37,9 @@ export function Equipe() {
               <p className="text-[15px] leading-snug text-mist">{socio.funcao}</p>
               <p className="text-[13px] text-mist">{socio.registro}</p>
             </div>
-          </li>
+          </RevealItem>
         ))}
-      </ul>
+      </RevealGroup>
     </Section>
   );
 }

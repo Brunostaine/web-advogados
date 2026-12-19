@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
+import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { CONTATO_TEXTO } from "@/config/conteudo";
@@ -14,7 +15,7 @@ export function Contato() {
         text={CONTATO_TEXTO.texto}
         isDark
       />
-      <div className="flex flex-col gap-3.5 sm:flex-row">
+      <Reveal delay={0.15} className="flex flex-col gap-3.5 sm:flex-row">
         <a href="#triagem" className={buttonVariants({ variant: "gold", size: "cta" })}>
           {CONTATO_TEXTO.ctaPrincipal}
         </a>
@@ -27,7 +28,7 @@ export function Contato() {
           {CONTATO_TEXTO.ctaWhatsapp}
           <span className="sr-only"> (abre em nova aba)</span>
         </a>
-      </div>
+      </Reveal>
       <p className="text-[15px] leading-[1.55] text-mist">
         WhatsApp {siteConfig.whatsapp.display} · {siteConfig.email} · {siteConfig.address}{" "}
         {CONTATO_TEXTO.notaDados}

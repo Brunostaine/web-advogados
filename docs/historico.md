@@ -44,3 +44,11 @@
 - Não verificado: navegação só por teclado e leitor de tela (foco dentro do diálogo e ao trocar de passo), contraste medido, comparação lado a lado com o Figma. Nenhum teste escrito.
 - Atenção: as listas "o que levar" das áreas Trabalhista, Empresarial, Consumidor e Previdenciário foram escritas por mim (só Família veio dos textos aprovados) e precisam de revisão do Jurídico. WhatsApp segue com número placeholder.
 - Branch: `etapa-06-codigo-b`.
+
+## 2026-12-18: Etapa 6B, animações premium (aguardando validação)
+- Entregue com Motion 15 (MIT, grátis), carregado sob demanda (`LazyMotion` + `MotionConfig reducedMotion="user"`): entrada ao rolar em todos os cabeçalhos e blocos, cascata nos cards de áreas, etapas do método e equipe, linha dourada do método que "desenha", entrada em sequência no hero, paralaxe do § do hero, contagem dos indicadores, troca de passo da triagem (entrada deslizando) e barra de progresso por `transform`. Hover sutil nos cards de áreas.
+- Decisões: o título do hero (maior elemento da tela) não anima, para não atrasar o carregamento. A contagem usa IntersectionObserver sem biblioteca; o HTML já nasce com o número final.
+- Bug achado e corrigido: com `AnimatePresence` (animação de saída) o diálogo travava no passo anterior. Trocado por animação só de entrada.
+- Conferido: lint, tsc e build passam. No Edge: antes de rolar 23 blocos escondidos, depois de rolar tudo 0 (nada fica invisível); contagem 0, 9, 16 e 25 na amostragem; fluxo da triagem completo OK; com movimento reduzido ligado os blocos só aparecem em fade e os números ficam finais.
+- Não verificado: fluidez em celular real, impacto em LCP/CLS e peso do pacote (medir na Etapa 7), animação do acordeão (feita pela biblioteca do shadcn, anima altura), teclado e leitor de tela. Nenhum teste escrito.
+- Branch: `etapa-06-codigo-b`. Falta a 6C (e-mail com Resend), prevista para outro dia.

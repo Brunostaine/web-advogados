@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
+import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { AREAS, AREAS_TEXTO } from "@/config/conteudo";
@@ -13,11 +14,12 @@ export function Areas() {
         text={AREAS_TEXTO.texto}
       />
 
-      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <RevealGroup as="ul" className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {AREAS.map((area) => (
-          <li
+          <RevealItem
+            as="li"
             key={area.numero}
-            className="flex flex-col gap-3.5 rounded-sm border border-rule-light bg-white p-7"
+            className="flex flex-col gap-3.5 rounded-sm border border-rule-light bg-white p-7 transition-[translate,border-color] duration-300 motion-safe:hover:-translate-y-1 hover:border-gold-500"
           >
             <span aria-hidden="true" className="font-serif text-[44px] leading-[1.05] text-gold-800">
               {area.numero}
@@ -33,10 +35,10 @@ export function Areas() {
               {AREAS_TEXTO.link}
               <span className="sr-only">: {area.titulo}</span>
             </a>
-          </li>
+          </RevealItem>
         ))}
 
-        <li className="flex flex-col justify-center gap-4 rounded-sm bg-navy-900 p-7 text-cream">
+        <RevealItem as="li" className="flex flex-col justify-center gap-4 rounded-sm bg-navy-900 p-7 text-cream">
           <h3 className="font-serif text-[32px] leading-[1.1] font-medium">
             {AREAS_TEXTO.cardFinalTitulo}
           </h3>
@@ -47,8 +49,8 @@ export function Areas() {
           >
             {AREAS_TEXTO.cardFinalBotao}
           </a>
-        </li>
-      </ul>
+        </RevealItem>
+      </RevealGroup>
     </Section>
   );
 }

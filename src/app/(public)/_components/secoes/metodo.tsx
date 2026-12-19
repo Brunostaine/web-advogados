@@ -1,3 +1,4 @@
+import { RevealGroup, RevealItem, RevealLine } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { METODO, METODO_TEXTO } from "@/config/conteudo";
@@ -11,10 +12,10 @@ export function Metodo() {
         title={METODO_TEXTO.titulo}
       />
 
-      <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <RevealGroup as="ol" className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
         {METODO.map((etapa) => (
-          <li key={etapa.numero} className="flex flex-col gap-3">
-            <span aria-hidden="true" className="h-[3px] w-12 bg-gold-500" />
+          <RevealItem as="li" key={etapa.numero} className="flex flex-col gap-3">
+            <RevealLine className="h-[3px] w-12 bg-gold-500" />
             <span aria-hidden="true" className="font-serif text-[44px] leading-[1.1] text-gold-800">
               {etapa.numero}
             </span>
@@ -22,9 +23,9 @@ export function Metodo() {
               {etapa.titulo}
             </h3>
             <p className="text-base leading-[1.6] text-graphite">{etapa.descricao}</p>
-          </li>
+          </RevealItem>
         ))}
-      </ol>
+      </RevealGroup>
     </Section>
   );
 }

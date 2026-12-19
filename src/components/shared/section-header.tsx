@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/shared/reveal";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
@@ -18,7 +19,7 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div className={cn("flex max-w-[760px] flex-col gap-4", className)}>
+    <Reveal className={cn("flex max-w-[760px] flex-col gap-4", className)}>
       <p
         className={cn(
           "text-[13px] font-bold tracking-[0.16em] uppercase",
@@ -46,6 +47,6 @@ export function SectionHeader({
           {text}
         </p>
       ) : null}
-    </div>
+    </Reveal>
   );
 }

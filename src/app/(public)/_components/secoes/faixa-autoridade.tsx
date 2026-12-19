@@ -1,4 +1,5 @@
 import { Container } from "@/components/shared/container";
+import { CountUp } from "@/components/shared/count-up";
 import { INDICADORES, NOTA_INDICADORES } from "@/config/conteudo";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ export function FaixaAutoridade() {
             >
               <dt className="text-[15px] text-mist">{indicador.rotulo}</dt>
               <dd className="font-serif text-[56px] leading-[1.05] text-gold-300">
-                {indicador.valor}
+                <CountUp valor={indicador.valor} />
               </dd>
             </div>
           ))}

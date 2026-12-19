@@ -1,11 +1,13 @@
 "use client";
 
+import * as m from "motion/react-m";
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { TRIAGEM_FLUXO, TRIAGEM_TEXTO } from "@/config/conteudo";
 import { siteConfig } from "@/config/site";
 import { AREAS_TRIAGEM, URGENCIAS, buscarArea, type AreaId, type UrgenciaId } from "@/lib/triagem/dados";
+import { EASE, DURACAO } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { PassoContato } from "./passo-contato";
 import { PassoOpcoes } from "./passo-opcoes";
@@ -59,8 +61,8 @@ export function TriagemDialog() {
             className="h-1.5 rounded-full bg-rule-light"
           >
             <div
-              className="h-1.5 rounded-full bg-gold-500 transition-[width] duration-300"
-              style={{ width: `${((noResultado ? TRIAGEM_FLUXO.total : numeroDoPasso) / TRIAGEM_FLUXO.total) * 100}%` }}
+              className="h-1.5 origin-left rounded-full bg-gold-500 transition-transform duration-300"
+              style={{ transform: `scaleX(${(noResultado ? TRIAGEM_FLUXO.total : numeroDoPasso) / TRIAGEM_FLUXO.total})` }}
             />
           </div>
         </div>
@@ -70,65 +72,73 @@ export function TriagemDialog() {
         </DialogTitle>
         <DialogDescription className="sr-only">{TRIAGEM_TEXTO.aviso}</DialogDescription>
 
-        {passo === 0 && (
-          <PassoBloco
-            temErro={temErro}
-            onContinuar={handleContinuarOpcao}
-            conteudo={
-              <PassoOpcoes
-                name="area"
-                opcoes={AREAS_TRIAGEM.map((area) => ({ id: area.id, rotulo: area.rotulo }))}
-                valor={respostas.area}
-                onChange={(id) => {
-                  atualizar({ area: id as AreaId });
-                  setTemErro(false);
-                }}
-                hasError={temErro}
-                describedBy={temErro ? "erro-opcao" : undefined}
-              />
-            }
-          />
-        )}
-
-        {passo === 1 && (
-          <PassoBloco
-            temErro={temErro}
-            onContinuar={handleContinuarOpcao}
-            onVoltar={() => irPara(0)}
-            conteudo={
-              <>
+        {/* A key faz o conteúdo remontar a cada passo e entrar deslizando (só entrada, sem saída). */}
+        <m.div
+          key={passo}
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: DURACAO.curta, ease: EASE }}
+        >
+          {passo === 0 && (
+            <PassoBloco
+              temErro={temErro}
+              onContinuar={handleContinuarOpcao}
+              conteudo={
                 <PassoOpcoes
-                  name="urgencia"
-                  opcoes={URGENCIAS}
-                  valor={respostas.urgencia}
+                  name="area"
+                  opcoes={AREAS_TRIAGEM.map((area) => ({ id: area.id, rotulo: area.rotulo }))}
+                  valor={respostas.area}
                   onChange={(id) => {
-                    atualizar({ urgencia: id as UrgenciaId });
+                    atualizar({ area: id as AreaId });
                     setTemErro(false);
                   }}
                   hasError={temErro}
                   describedBy={temErro ? "erro-opcao" : undefined}
                 />
-                {respostas.urgencia === "prazo" && (
-                  <div role="status" className="rounded-sm border-l-4 border-gold-800 bg-gold-50 p-4 text-[15px] leading-[1.5]">
-                    <p>{TRIAGEM_FLUXO.urgencia.aviso}</p>
-                    <a
-                      href={siteConfig.whatsapp.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex min-h-11 items-center font-medium underline underline-offset-4"
-                    >
-                      {TRIAGEM_FLUXO.urgencia.avisoLink}
-                    </a>
-                  </div>
-                )}
-              </>
-            }
-          />
-        )}
+              }
+            />
+          )}
 
-        {passo === 2 && <PassoSituacao />}
-        {passo === 3 && <PassoContato />}
-        {passo === PASSO_RESULTADO && <Resultado />}
+          {passo === 1 && (
+            <PassoBloco
+              temErro={temErro}
+              onContinuar={handleContinuarOpcao}
+              onVoltar={() => irPara(0)}
+              conteudo={
+                <>
+                  <PassoOpcoes
+                    name="urgencia"
+                    opcoes={URGENCIAS}
+                    valor={respostas.urgencia}
+                    onChange={(id) => {
+                      atualizar({ urgencia: id as UrgenciaId });
+                      setTemErro(false);
+                    }}
+                    hasError={temErro}
+                    describedBy={temErro ? "erro-opcao" : undefined}
+                  />
+                  {respostas.urgencia === "prazo" && (
+                    <div role="status" className="rounded-sm border-l-4 border-gold-800 bg-gold-50 p-4 text-[15px] leading-[1.5]">
+                      <p>{TRIAGEM_FLUXO.urgencia.aviso}</p>
+                      <a
+                        href={siteConfig.whatsapp.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+                      >
+                        {TRIAGEM_FLUXO.urgencia.avisoLink}
+                      </a>
+                    </div>
+                  )}
+                </>
+              }
+            />
+          )}
+
+          {passo === 2 && <PassoSituacao />}
+          {passo === 3 && <PassoContato />}
+          {passo === PASSO_RESULTADO && <Resultado />}
+        </m.div>
       </DialogContent>
     </Dialog>
   );
