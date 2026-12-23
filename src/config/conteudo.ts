@@ -60,8 +60,11 @@ export const HERO = {
 export const HERO_PREVIA = {
   eyebrow: "Triagem do caso",
   pergunta: "Qual é a sua situação?",
-  opcoes: ["Questão trabalhista", "Família e sucessões", "Contrato ou empresa"],
-  opcaoDestacada: 1,
+  opcoes: [
+    { area: "trabalhista", rotulo: "Questão trabalhista" },
+    { area: "familia", rotulo: "Família e sucessões" },
+    { area: "empresarial", rotulo: "Contrato ou empresa" },
+  ] as const,
   passo: "Passo 1 de 4",
 };
 

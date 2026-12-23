@@ -52,3 +52,10 @@
 - Conferido: lint, tsc e build passam. No Edge: antes de rolar 23 blocos escondidos, depois de rolar tudo 0 (nada fica invisível); contagem 0, 9, 16 e 25 na amostragem; fluxo da triagem completo OK; com movimento reduzido ligado os blocos só aparecem em fade e os números ficam finais.
 - Não verificado: fluidez em celular real, impacto em LCP/CLS e peso do pacote (medir na Etapa 7), animação do acordeão (feita pela biblioteca do shadcn, anima altura), teclado e leitor de tela. Nenhum teste escrito.
 - Branch: `etapa-06-codigo-b`. Falta a 6C (e-mail com Resend), prevista para outro dia.
+
+## 2026-12-22: Paralaxe premium (aguardando validação)
+- Novo componente `Paralaxe` (`src/components/shared/paralaxe.tsx`): move o bloco em `y` conforme ele cruza a tela; sem movimento quando o sistema pede "reduzir movimento".
+- Aplicado em: brilho dourado e cartão da prévia no hero (o `h1` continua parado), § de fundo na faixa de autoridade e no contato (só a partir de `md`), e iniciais do retrato na equipe.
+- Só Motion, sem biblioteca nova. Conferido: `tsc` e `eslint` sem erros. Não verificado: aparência no navegador, fluidez em celular real, LCP/CLS.
+- Branch: `etapa-paralaxe-premium`.
+- Prévia do hero agora é clicável (`hero-previa.tsx`): cada opção escolhe a área e abre a triagem real no passo de urgência. Nenhuma opção vem marcada de início.
