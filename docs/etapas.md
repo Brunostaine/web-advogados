@@ -11,6 +11,6 @@ Uma etapa por vez, uma branch por etapa. O Bruno manda começar cada uma.
   - [x] 6A. Triagem funcionando no navegador (4 passos, resultado e WhatsApp)
   - [x] 6B. Animações premium (Motion)
   - [x] 6C. Envio simulado: Server Action (sem Resend por escolha do Bruno; honeypot, limite por IP, tela de sucesso e de falha)
-- [ ] 7. SEO e performance
+- [x] 7. SEO e performance
 - [ ] 8. Revisão de segurança
 - [ ] 9. Deploy na Vercel (só com "ok" específico) e divulgação

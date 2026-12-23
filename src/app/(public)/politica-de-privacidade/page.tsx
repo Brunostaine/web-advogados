@@ -7,6 +7,7 @@ import { Footer } from "../_components/_common/footer";
 export const metadata: Metadata = {
   title: `Política de Privacidade | ${siteConfig.shortName}`,
   description: `Como a ${siteConfig.name} trata os dados pessoais informados na triagem do caso.`,
+  alternates: { canonical: "/politica-de-privacidade" },
 };
 
 interface BlocoPolitica {

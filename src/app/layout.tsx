@@ -22,6 +22,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: siteConfig.title,
   description: siteConfig.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
   // Escritório fictício: no modo demonstração a página não deve ser indexada.
   robots: siteConfig.isDemo ? { index: false, follow: false } : undefined,
 };
