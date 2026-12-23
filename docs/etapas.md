@@ -13,4 +13,7 @@ Uma etapa por vez, uma branch por etapa. O Bruno manda começar cada uma.
   - [x] 6C. Envio simulado: Server Action (sem Resend por escolha do Bruno; honeypot, limite por IP, tela de sucesso e de falha)
 - [x] 7. SEO e performance
 - [x] 8. Revisão de segurança (básico; itens restantes no histórico)
-- [ ] 9. Deploy na Vercel (só com "ok" específico) e divulgação
+- [x] 9. Deploy na Vercel (autorizado pelo Bruno em 2026-12-22)
+  - [x] 9A. Site no ar em https://web-advogados.vercel.app (plano Hobby, demo com noindex)
+  - [ ] 9B. Pendente (Bruno decide): regra de rate limit (WAF) na Vercel e verificação em duas etapas no GitHub e na Vercel
+  - [ ] 9C. Divulgação: não feita
