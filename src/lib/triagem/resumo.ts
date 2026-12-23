@@ -17,6 +17,8 @@ export interface RespostasTriagem {
   horario: HorarioId | null;
   // Só vira true quando a pessoa marca o consentimento no passo 4.
   consentimento: boolean;
+  // true só depois que o envio do passo 4 deu certo.
+  enviado: boolean;
 }
 
 export const RESPOSTAS_INICIAIS: RespostasTriagem = {
@@ -27,6 +29,7 @@ export const RESPOSTAS_INICIAIS: RespostasTriagem = {
   contato: "",
   horario: null,
   consentimento: false,
+  enviado: false,
 };
 
 export interface LinhaResumo {

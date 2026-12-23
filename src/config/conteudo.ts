@@ -291,6 +291,8 @@ export const TRIAGEM_FLUXO = {
     politica: "Saiba mais na Política de Privacidade.",
     botao: "Ver o resultado",
     semEnviar: "Ver o resultado sem enviar nada",
+    enviando: "Enviando…",
+    erroEnvio: "Não conseguimos enviar agora. Tente de novo ou fale direto pelo WhatsApp.",
   },
   resultado: {
     eyebrow: "Resultado da triagem",
@@ -299,6 +301,8 @@ export const TRIAGEM_FLUXO = {
       "Com base nas suas respostas, esta é a área mais próxima do seu caso. A confirmação é feita por um advogado, em consulta.",
     levarTitulo: "O que levar à consulta",
     resumoTitulo: "Resumo do seu caso",
+    enviadoTitulo: "Mensagem enviada",
+    enviadoTexto: "Recebemos o seu resumo. Nossa equipe responde no horário que você escolheu.",
     whatsapp: "Enviar pelo WhatsApp",
     refazer: "Refazer a triagem",
     avisoWhatsapp:

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { HORARIOS } from "@/lib/triagem/dados";
+import { AREAS_TRIAGEM, HORARIOS, URGENCIAS } from "@/lib/triagem/dados";
 
 export const SITUACAO_MAX = 280;
 
@@ -33,3 +33,14 @@ export const contatoSchema = z.object({
 
 export type SituacaoValores = z.infer<typeof situacaoSchema>;
 export type ContatoValores = z.infer<typeof contatoSchema>;
+
+const areaIds = AREAS_TRIAGEM.map((area) => area.id) as [string, ...string[]];
+const urgenciaIds = URGENCIAS.map((urgencia) => urgencia.id) as [string, ...string[]];
+
+// Tudo que o servidor confere antes de aceitar o envio (nunca confia só no navegador).
+export const envioSchema = situacaoSchema.extend(contatoSchema.shape).extend({
+  area: z.enum(areaIds),
+  urgencia: z.enum(urgenciaIds),
+});
+
+export type EnvioValores = z.infer<typeof envioSchema>;

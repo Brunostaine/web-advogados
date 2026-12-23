@@ -20,6 +20,12 @@ export function Resultado() {
 
   return (
     <div className="flex flex-col gap-5">
+      {respostas.enviado && (
+        <div role="status" className="rounded-sm border-l-4 border-gold-800 bg-gold-50 p-4">
+          <p className="font-serif text-2xl font-medium">{textos.enviadoTitulo}</p>
+          <p className="mt-1 text-[15px] leading-[1.5]">{textos.enviadoTexto}</p>
+        </div>
+      )}
       <p className="text-[15px] leading-[1.6] text-graphite">{textos.texto}</p>
 
       <section aria-labelledby="levar-titulo" className="rounded-sm border border-rule-light bg-white p-4 md:p-5">
