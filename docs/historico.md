@@ -80,3 +80,10 @@
 - **Corrigido hoje:** cabeçalhos de segurança no `next.config.ts` (CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) e `X-Powered-By` desligado; `contato` limitado a 120 caracteres; limpeza do mapa do limite por IP; criado `.env.example`; criado o `README.md`.
 - **Fica para depois (baixo):** limite por IP não é durável em serverless (a regra de rate limit da Vercel cobre, etapa 9); mover o pacote `shadcn` para `devDependencies`; conferir `NEXT_PUBLIC_SITE_URL` no deploy.
 - Conferido: `tsc`, `eslint`, `build`; cabeçalhos presentes via `curl -I`; Lighthouse sem erros de console (CSP não bloqueou nada no carregamento). Não testado: abrir a triagem sob a CSP no navegador, ambiente da Vercel. Nenhum teste escrito.
+
+## 2026-12-22: Etapa 9, deploy na Vercel (projeto finalizado como demonstração)
+- O projeto já estava ligado ao GitHub na Vercel (plano Hobby, grátis): cada merge na `main` gera deploy de produção. Último deploy: commit `e89fc52`.
+- Criadas na Vercel, só em produção, `NEXT_PUBLIC_SITE_URL=https://web-advogados.vercel.app` e `NEXT_PUBLIC_WHATSAPP` (número de exemplo), e feito redeploy, porque variáveis `NEXT_PUBLIC_` entram no build. Antes, o canonical e a imagem de compartilhamento apontavam para `localhost`.
+- Conferido no ar: canonical e imagem de compartilhamento corretos, cabeçalhos de segurança presentes, `noindex` e `robots` bloqueando tudo (demo ligada). `NEXT_PUBLIC_DEMO` não foi alterada de propósito: o escritório é fictício e não deve aparecer no Google.
+- **Pendente (decisão do Bruno):** regra de rate limit na Vercel (o Hobby inclui 1), verificação em duas etapas no GitHub e na Vercel. Divulgação não feita.
+- **Antes de usar com um escritório real:** dados e textos reais com revisão jurídica, envio real (hoje simulado), `NEXT_PUBLIC_DEMO=false`, domínio próprio e URL atualizada, mover o pacote `shadcn` para `devDependencies`.
