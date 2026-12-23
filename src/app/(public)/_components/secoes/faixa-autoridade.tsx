@@ -1,4 +1,5 @@
 import { Container } from "@/components/shared/container";
+import { Paralaxe } from "@/components/shared/paralaxe";
 import { CountUp } from "@/components/shared/count-up";
 import { INDICADORES, NOTA_INDICADORES } from "@/config/conteudo";
 import { cn } from "@/lib/utils";
@@ -8,9 +9,16 @@ export function FaixaAutoridade() {
     <section
       aria-label="Indicadores do escritório (dados de exemplo)"
       data-tone="dark"
-      className="bg-navy-800 text-cream"
+      className="relative overflow-hidden bg-navy-800 text-cream"
     >
-      <Container className="flex flex-col gap-7 pt-11 pb-9">
+      <Paralaxe
+        isDecorative
+        distancia={50}
+        className="pointer-events-none absolute -top-16 right-4 hidden font-serif text-[300px] leading-none text-navy-700/60 select-none md:block"
+      >
+        §
+      </Paralaxe>
+      <Container className="relative flex flex-col gap-7 pt-11 pb-9">
         <dl className="grid gap-6 md:grid-cols-3 md:gap-0">
           {INDICADORES.map((indicador, index) => (
             <div

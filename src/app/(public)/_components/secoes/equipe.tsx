@@ -1,3 +1,4 @@
+import { Paralaxe } from "@/components/shared/paralaxe";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -24,11 +25,14 @@ export function Equipe() {
             {/* Retrato ilustrativo: troca por foto real (next/image) na versão final */}
             <div
               aria-hidden="true"
-              className="flex h-[132px] w-[104px] shrink-0 items-center justify-center bg-navy-700 md:h-[220px] md:w-auto lg:h-[340px]"
+              className="flex h-[132px] w-[104px] shrink-0 items-center justify-center overflow-hidden bg-navy-700 md:h-[220px] md:w-auto lg:h-[340px]"
             >
-              <span className="font-serif text-[40px] leading-none text-gold-300 md:text-[80px]">
-                {socio.iniciais}
-              </span>
+              {/* Move-se mais que o cartão: dá profundidade ao retrato (vale para a foto real depois) */}
+              <Paralaxe distancia={16}>
+                <span className="font-serif text-[40px] leading-none text-gold-300 md:text-[80px]">
+                  {socio.iniciais}
+                </span>
+              </Paralaxe>
             </div>
             <div className="flex flex-col gap-1.5 py-3 pr-3 md:p-6 md:pb-7">
               <h3 className="font-serif text-[26px] leading-[1.1] font-medium text-cream">

@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
+import { Paralaxe } from "@/components/shared/paralaxe";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -7,7 +8,14 @@ import { siteConfig } from "@/config/site";
 
 export function Contato() {
   return (
-    <Section id="contato" tone="navy-700" labelledBy="contato-titulo" containerClassName="flex flex-col gap-7">
+    <Section id="contato" tone="navy-700" labelledBy="contato-titulo" className="overflow-hidden" containerClassName="relative flex flex-col gap-7">
+      <Paralaxe
+        isDecorative
+        distancia={60}
+        className="pointer-events-none absolute -right-6 -bottom-24 hidden font-serif text-[420px] leading-none text-navy-600/50 select-none md:block"
+      >
+        §
+      </Paralaxe>
       <SectionHeader
         id="contato-titulo"
         eyebrow={CONTATO_TEXTO.eyebrow}
