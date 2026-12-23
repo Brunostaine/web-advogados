@@ -12,5 +12,5 @@ Uma etapa por vez, uma branch por etapa. O Bruno manda começar cada uma.
   - [x] 6B. Animações premium (Motion)
   - [x] 6C. Envio simulado: Server Action (sem Resend por escolha do Bruno; honeypot, limite por IP, tela de sucesso e de falha)
 - [x] 7. SEO e performance
-- [ ] 8. Revisão de segurança
+- [x] 8. Revisão de segurança (básico; itens restantes no histórico)
 - [ ] 9. Deploy na Vercel (só com "ok" específico) e divulgação

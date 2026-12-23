@@ -12,6 +12,10 @@ const tentativas = new Map<string, number[]>();
 
 function passouDoLimite(ip: string): boolean {
   const agora = Date.now();
+  // Limpa quem já saiu da janela, para o mapa não crescer sem fim.
+  for (const [chave, marcas] of tentativas) {
+    if (marcas.every((t) => agora - t >= JANELA_MS)) tentativas.delete(chave);
+  }
   const recentes = (tentativas.get(ip) ?? []).filter((t) => agora - t < JANELA_MS);
   recentes.push(agora);
   tentativas.set(ip, recentes);

@@ -74,3 +74,9 @@
 - **Acessibilidade:** link do logo no header sem `aria-label` divergente do texto visível (item `label-content-name-mismatch` do Lighthouse).
 - **SEO 60 no Lighthouse é esperado:** a demo tem `noindex` de propósito. Com `NEXT_PUBLIC_DEMO=false` e domínio real, o `robots` libera e o sitemap é anunciado.
 - Não medido: dados reais de campo (Search Console), celular real, acessibilidade depois da correção do header (não rodei de novo), JSON-LD em validador do Google. Nenhum teste escrito.
+
+## 2026-12-22: Etapa 8, revisão de segurança, parte básica (aguardando validação)
+- **Revisão** de todo o código, configuração e histórico do Git: sem segredos, `npm audit` com 0 vulnerabilidades, links externos com `noopener`, sem log de dado pessoal, consentimento validado no servidor. Nada crítico nem alto.
+- **Corrigido hoje:** cabeçalhos de segurança no `next.config.ts` (CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) e `X-Powered-By` desligado; `contato` limitado a 120 caracteres; limpeza do mapa do limite por IP; criado `.env.example`; criado o `README.md`.
+- **Fica para depois (baixo):** limite por IP não é durável em serverless (a regra de rate limit da Vercel cobre, etapa 9); mover o pacote `shadcn` para `devDependencies`; conferir `NEXT_PUBLIC_SITE_URL` no deploy.
+- Conferido: `tsc`, `eslint`, `build`; cabeçalhos presentes via `curl -I`; Lighthouse sem erros de console (CSP não bloqueou nada no carregamento). Não testado: abrir a triagem sob a CSP no navegador, ambiente da Vercel. Nenhum teste escrito.
