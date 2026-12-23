@@ -66,3 +66,11 @@
 - Limite conhecido: o contador por IP fica em memória (não é durável em serverless); no deploy, a regra de rate limit da Vercel cobre isso.
 - Para enviar de verdade depois: trocar o comentário no fim da action por uma chamada ao Resend (`RESEND_API_KEY`, `TRIAGEM_EMAIL_DESTINO`).
 - Conferido: `tsc`, `eslint` e `next build` sem erros. Não testado no navegador; nenhum teste escrito.
+
+## 2026-12-22: Etapa 7, SEO e performance (aguardando validação)
+- **Medição** (build de produção, Lighthouse em modo celular, mediana de 3 rodadas; o "antes" foi 1 rodada): TBT 700 ms → 391 a 445 ms; JS não usado ~120 KB → ~50 KB; nota de performance 83 → 89 a 94 (varia entre rodadas); LCP 0,8 a 1,1 s e CLS 0 a 0,016, ambos dentro da meta.
+- **Performance:** o diálogo da triagem (formulário, Zod, Radix) agora carrega sob demanda (`next/dynamic`), só depois do primeiro clique em abrir.
+- **SEO:** `sitemap.ts`, `robots.ts` (na demo bloqueia tudo), `opengraph-image.tsx` (gerada pelo Next), Open Graph, canonical, Twitter card e JSON-LD `LegalService` (só quando a demo é desligada).
+- **Acessibilidade:** link do logo no header sem `aria-label` divergente do texto visível (item `label-content-name-mismatch` do Lighthouse).
+- **SEO 60 no Lighthouse é esperado:** a demo tem `noindex` de propósito. Com `NEXT_PUBLIC_DEMO=false` e domínio real, o `robots` libera e o sitemap é anunciado.
+- Não medido: dados reais de campo (Search Console), celular real, acessibilidade depois da correção do header (não rodei de novo), JSON-LD em validador do Google. Nenhum teste escrito.

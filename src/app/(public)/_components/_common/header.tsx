@@ -8,8 +8,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule-dark bg-navy-900/95 backdrop-blur">
       <Container className="relative flex items-center justify-between py-4">
-        <a href="#inicio" aria-label="Veritas & Aurum Advogados, início">
+        <a href="#inicio">
           <Logo />
+          <span className="sr-only"> (início da página)</span>
         </a>
 
         <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">

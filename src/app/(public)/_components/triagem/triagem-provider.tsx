@@ -1,8 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { RESPOSTAS_INICIAIS, type RespostasTriagem } from "@/lib/triagem/resumo";
-import { TriagemDialog } from "./triagem-dialog";
+
+// O diálogo (formulário, Zod, Radix) só é baixado quando alguém abre a triagem.
+const TriagemDialog = dynamic(() => import("./triagem-dialog").then((m) => m.TriagemDialog));
 
 // Índice dos passos: 0 área, 1 urgência, 2 situação, 3 contato, 4 resultado.
 export const PASSO_RESULTADO = 4;
@@ -35,6 +38,7 @@ export function TriagemProvider({ children }: TriagemProviderProps) {
   const [respostas, setRespostas] = useState<RespostasTriagem>(RESPOSTAS_INICIAIS);
   const [passo, setPasso] = useState(0);
   const [aberto, setAberto] = useState(false);
+  const [jaAbriu, setJaAbriu] = useState(false);
 
   function atualizar(parcial: Partial<RespostasTriagem>) {
     setRespostas((atual) => ({ ...atual, ...parcial }));
@@ -42,6 +46,7 @@ export function TriagemProvider({ children }: TriagemProviderProps) {
 
   function abrir(passoInicial?: number) {
     if (passoInicial !== undefined) setPasso(passoInicial);
+    setJaAbriu(true);
     setAberto(true);
   }
 
@@ -64,7 +69,7 @@ export function TriagemProvider({ children }: TriagemProviderProps) {
       }}
     >
       {children}
-      <TriagemDialog />
+      {jaAbriu && <TriagemDialog />}
     </TriagemContext.Provider>
   );
 }
