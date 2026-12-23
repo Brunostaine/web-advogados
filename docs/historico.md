@@ -59,3 +59,10 @@
 - Só Motion, sem biblioteca nova. Conferido: `tsc` e `eslint` sem erros. Não verificado: aparência no navegador, fluidez em celular real, LCP/CLS.
 - Branch: `etapa-paralaxe-premium`.
 - Prévia do hero agora é clicável (`hero-previa.tsx`): cada opção escolhe a área e abre a triagem real no passo de urgência. Nenhuma opção vem marcada de início.
+
+## 2026-12-22: Etapa 6C, envio simulado (aguardando validação)
+- Por escolha do Bruno, **sem Resend**: a Server Action `enviarTriagem` (`_actions/enviar-triagem.ts`) valida tudo no servidor (Zod, mesmo schema do cliente), confere o campo-isca e limita 5 tentativas por IP em 10 min, e responde sucesso. **Nenhum e-mail é enviado, nada é guardado nem registrado em log.**
+- Tela de sucesso "Mensagem enviada" no resultado (sem aviso de demonstração, decisão do Bruno); falha mostra o erro no passo 4 com link para o WhatsApp e permite tentar de novo.
+- Limite conhecido: o contador por IP fica em memória (não é durável em serverless); no deploy, a regra de rate limit da Vercel cobre isso.
+- Para enviar de verdade depois: trocar o comentário no fim da action por uma chamada ao Resend (`RESEND_API_KEY`, `TRIAGEM_EMAIL_DESTINO`).
+- Conferido: `tsc`, `eslint` e `next build` sem erros. Não testado no navegador; nenhum teste escrito.

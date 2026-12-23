@@ -2,11 +2,13 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { buttonVariants } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { enviarTriagem } from "../../_actions/enviar-triagem";
 import { TRIAGEM_FLUXO } from "@/config/conteudo";
 import { siteConfig } from "@/config/site";
 import { HORARIOS, type HorarioId } from "@/lib/triagem/dados";
@@ -21,11 +23,13 @@ const campoClasse =
 export function PassoContato() {
   const { respostas, atualizar, irPara } = useTriagem();
   const textos = TRIAGEM_FLUXO.contato;
+  const [erroEnvio, setErroEnvio] = useState<string | null>(null);
+  const [campoIsca, setCampoIsca] = useState("");
   const {
     register,
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<ContatoValores>({
     resolver: zodResolver(contatoSchema),
     defaultValues: {
@@ -36,24 +40,43 @@ export function PassoContato() {
     },
   });
 
-  function onSubmit(valores: ContatoValores) {
+  async function onSubmit(valores: ContatoValores) {
+    setErroEnvio(null);
+    let resultado;
+    try {
+      resultado = await enviarTriagem({ ...respostas, ...valores }, campoIsca);
+    } catch {
+      resultado = { ok: false, erro: textos.erroEnvio } as const;
+    }
+    if (!resultado.ok) {
+      setErroEnvio(resultado.erro);
+      return;
+    }
     atualizar({
       nome: valores.nome,
       contato: valores.contato,
       horario: valores.horario as HorarioId,
       consentimento: true,
+      enviado: true,
     });
     irPara(PASSO_RESULTADO);
   }
 
   // Quem não quer enviar nada vê o resultado sem guardar nome, contato nem consentimento.
   function handleSemEnviar() {
-    atualizar({ nome: "", contato: "", horario: null, consentimento: false });
+    atualizar({ nome: "", contato: "", horario: null, consentimento: false, enviado: false });
     irPara(PASSO_RESULTADO);
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
+      {/* Campo-isca: invisível para pessoas, robôs costumam preencher. */}
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label>
+          Não preencha este campo
+          <input type="text" name="site" tabIndex={-1} autoComplete="off" value={campoIsca} onChange={(e) => setCampoIsca(e.target.value)} />
+        </label>
+      </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="triagem-nome" className="text-[15px] text-navy-900">
           {textos.nome}
@@ -152,8 +175,20 @@ export function PassoContato() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <button type="submit" className={cn(buttonVariants({ variant: "navy", size: "cta" }), "w-full")}>
-          {textos.botao}
+        {erroEnvio && (
+          <p role="alert" className="text-sm font-medium text-danger">
+            {erroEnvio}{" "}
+            <a href={siteConfig.whatsapp.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              {TRIAGEM_FLUXO.urgencia.avisoLink}
+            </a>
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className={cn(buttonVariants({ variant: "navy", size: "cta" }), "w-full")}
+        >
+          {isSubmitting ? textos.enviando : textos.botao}
         </button>
         <button
           type="button"
