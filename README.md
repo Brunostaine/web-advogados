@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Veritas & Aurum Advogados
 
-## Getting Started
+Landing page de **demonstração** para um escritório de advocacia **fictício**. O destaque é a **triagem do caso**: a pessoa responde 4 perguntas, vê a área do direito mais próxima, a lista de documentos úteis e pode enviar o resumo (só se concordar).
 
-First, run the development server:
+> Todos os dados do escritório (nome, endereço, telefone, indicadores, equipe, textos jurídicos) são de exemplo. Troque por dados reais e peça revisão de advogado(a) antes de qualquer uso real.
+
+## Stack
+
+Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui, Motion (animações), React Hook Form + Zod (formulário e validação). Sem banco de dados e sem login.
+
+## Como rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # preencha os valores (opcional na demo)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Outros comandos: `npm run lint`, `npm run build`, `npm start` (serve o build).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variáveis de ambiente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Veja [.env.example](.env.example). Nunca coloque valores reais no Git.
 
-## Learn More
+| Variável | Para quê |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Endereço público (canonical, sitemap, imagem de compartilhamento) |
+| `NEXT_PUBLIC_WHATSAPP` | WhatsApp do escritório, só dígitos com DDI e DDD |
+| `NEXT_PUBLIC_DEMO` | `true` (padrão) mantém `noindex` e bloqueia o `robots`; `false` só com escritório e domínio reais |
 
-To learn more about Next.js, take a look at the following resources:
+## Como funciona
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Triagem:** 4 passos em um diálogo (área, urgência, situação, contato) e uma tela de resultado. As respostas ficam só na memória do navegador.
+- **Envio:** pelo WhatsApp (link `wa.me` com o resumo pronto) ou pelo botão do último passo. Esse botão chama uma Server Action que valida tudo no servidor, confere um campo-isca contra robôs e limita tentativas por IP. **O envio é simulado: nenhum e-mail é enviado e nada é guardado.** Para enviar de verdade, o Resend entra no fim de `src/app/(public)/_actions/enviar-triagem.ts`.
+- **Animações:** só `transform` e `opacity`, carregadas sob demanda e desligadas quando o sistema pede "reduzir movimento".
+- **SEO:** metadados, Open Graph, sitemap, robots e JSON-LD (este só com a demo desligada).
+- **Segurança:** cabeçalhos (CSP, anti-iframe, nosniff, referrer e permissions policy) em `next.config.ts`, sem segredos no código e dependências sem vulnerabilidades conhecidas.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estrutura
 
-## Deploy on Vercel
+```
+src/app/(public)/        página inicial, política de privacidade, componentes e Server Action
+src/components/          ui (shadcn) e shared (componentes reutilizados)
+src/config/              dados do site (site.ts) e textos (conteudo.ts)
+src/lib/                 dados e resumo da triagem, validadores (Zod), animações
+docs/                    requisitos, arquitetura, etapas, histórico, LGPD e jurídico
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentação e andamento
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O passo a passo do projeto está em [docs/etapas.md](docs/etapas.md) e o registro do que foi feito em [docs/historico.md](docs/historico.md). A arquitetura e as decisões ficam em [docs/arquitetura.md](docs/arquitetura.md).
+
+Falta a etapa 9 (deploy na Vercel), que só acontece com autorização específica.
+
+## Antes de usar de verdade
+
+1. Dados reais do escritório e revisão jurídica (OAB, LGPD, política de privacidade).
+2. Ligar o envio real (e-mail com Resend ou outro canal) e remover o texto de envio simulado.
+3. `NEXT_PUBLIC_DEMO=false`, domínio próprio e `NEXT_PUBLIC_SITE_URL` correto.
+4. Regra de rate limit na Vercel e verificação em duas etapas nas contas.

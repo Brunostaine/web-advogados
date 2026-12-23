@@ -24,6 +24,7 @@ export const contatoSchema = z.object({
   contato: z
     .string()
     .trim()
+    .max(120, "Use no máximo 120 caracteres.")
     .refine(contatoValido, "Informe um WhatsApp com DDD ou um e-mail válido."),
   horario: z.enum(horarioIds, "Escolha o melhor horário."),
   consentimento: z.boolean().refine((valor) => valor, {
